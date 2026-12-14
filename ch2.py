@@ -21,3 +21,24 @@
 # (-1 + 0 = -1)
 
 # --------------------
+
+def search_elements(array_numbers: list[int], target: int) -> list[int]:
+    left, right = 0, len(array_numbers) - 1
+    while left < right:
+        s = array_numbers[left] + array_numbers[right]
+        if s == target:
+            break
+        if s < target:
+            left += 1
+        else:
+            right -= 1
+
+    return [left, right]
+
+if __name__ == "__main__":
+    assert search_elements([2, 7, 11, 15], 9) == [0, 1]
+    print("Test1: OK")
+    assert search_elements([2, 3, 4], 6) == [0, 2]
+    print("Test2: OK")
+    assert search_elements([-1, 0], -1) == [0, 1]
+    print("Test3: OK")
