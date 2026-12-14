@@ -24,3 +24,25 @@
 # --------------------
 
 
+def trading_for_profit(deals: list[int]) -> int:
+    purchase = deals[0]
+    sale = 0
+
+    for deal in deals[1:]:
+        if sale < deal:
+            sale = deal
+            if sale < purchase:
+                purchase = sale
+
+    if sale < purchase:
+        return 0
+
+    return sale - purchase
+
+if __name__ == '__main__':
+    assert trading_for_profit([7, 1, 5, 3, 6, 4]) == 5
+    print("Test1: OK")
+    assert trading_for_profit([7, 6, 4, 3, 1]) == 0
+    print("Test2: OK")
+    assert trading_for_profit([2, 4, 1]) == 2
+    print("Test3: OK")
